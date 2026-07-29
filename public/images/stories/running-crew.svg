@@ -1,0 +1,22 @@
+<svg viewBox="0 0 400 310" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g-running-crew" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#C1502E"/>
+      <stop offset="100%" stop-color="#E8734F"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="310" fill="url(#g-running-crew)"/>
+
+  <line x1="0" y1="260" x2="400" y2="260" stroke="rgba(255,255,255,0.55)" stroke-width="4"/>
+  <path d="M40 260 q160 -70 320 0" stroke="rgba(255,255,255,0.9)" stroke-width="5" stroke-dasharray="2 14" fill="none"/>
+  <g fill="rgba(255,255,255,0.9)">
+    <circle cx="140" cy="150" r="12"/>
+    <path d="M128 168 q12 -8 24 0 l10 40 l-12 4 l-8 -26 l-8 26 l-12 -4z"/>
+    <circle cx="200" cy="130" r="13"/>
+    <path d="M187 150 q13 -9 26 0 l11 46 l-13 4 l-9 -30 l-9 30 l-13 -4z"/>
+    <circle cx="262" cy="158" r="11"/>
+    <path d="M251 175 q11 -7 22 0 l9 36 l-11 4 l-7 -24 l-7 24 l-11 -4z"/>
+  </g>
+  <circle cx="330" cy="70" r="26" fill="rgba(255,255,255,0.55)"/>
+
+</svg>

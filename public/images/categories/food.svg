@@ -1,0 +1,19 @@
+<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g-food" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#A2632C"/>
+      <stop offset="100%" stop-color="#C98544"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#g-food)"/>
+
+  <ellipse cx="200" cy="205" rx="95" ry="34" fill="rgba(255,255,255,0.9)"/>
+  <ellipse cx="200" cy="200" rx="70" ry="22" fill="#A2632C"/>
+  <path d="M170 90 q-6 30 6 45" stroke="rgba(255,255,255,0.9)" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M200 80 q-6 34 6 50" stroke="rgba(255,255,255,0.9)" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M230 90 q-6 30 6 45" stroke="rgba(255,255,255,0.9)" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <line x1="90" y1="150" x2="90" y2="220" stroke="rgba(255,255,255,0.55)" stroke-width="5"/>
+  <line x1="78" y1="150" x2="78" y2="185" stroke="rgba(255,255,255,0.55)" stroke-width="4"/>
+  <line x1="102" y1="150" x2="102" y2="185" stroke="rgba(255,255,255,0.55)" stroke-width="4"/>
+
+</svg>

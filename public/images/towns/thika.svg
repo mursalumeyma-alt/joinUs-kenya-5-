@@ -1,0 +1,15 @@
+<svg viewBox="0 0 300 360" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g-thika" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#A2632C"/>
+      <stop offset="100%" stop-color="#C98544"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="360" fill="url(#g-thika)"/>
+
+  <path d="M110 40 q-4 60 6 90 q10 30 -4 60 q-14 30 4 60 q14 25 -2 55" stroke="rgba(255,255,255,0.9)" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <path d="M150 40 q-4 70 6 100 q10 35 -4 70 q-14 35 4 70" stroke="rgba(255,255,255,0.55)" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <path d="M190 40 q-4 60 6 90 q10 30 -4 60 q-14 30 4 60 q14 25 -2 55" stroke="rgba(255,255,255,0.9)" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <ellipse cx="150" cy="330" rx="110" ry="20" fill="rgba(255,255,255,0.55)"/>
+
+</svg>

@@ -1,0 +1,18 @@
+<svg viewBox="0 0 300 360" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g-mombasa" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3F5C76"/>
+      <stop offset="100%" stop-color="#5D7FA0"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="360" fill="url(#g-mombasa)"/>
+
+  <path d="M20 300 q40 -14 80 0 t80 0 t80 0 t20 -2" stroke="rgba(255,255,255,0.9)" stroke-width="5" fill="none"/>
+  <path d="M10 320 q40 -14 80 0 t80 0 t100 0" stroke="rgba(255,255,255,0.55)" stroke-width="5" fill="none"/>
+  <path d="M150 260 L150 130 L215 255 Z" fill="rgba(255,255,255,0.9)"/>
+  <rect x="140" y="250" width="70" height="10" fill="rgba(255,255,255,0.9)"/>
+  <path d="M235 300 q-8 -60 -34 -90" stroke="rgba(255,255,255,0.55)" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M201 210 q20 -6 34 -26" stroke="rgba(255,255,255,0.9)" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M201 230 q22 -2 38 -18" stroke="rgba(255,255,255,0.9)" stroke-width="5" fill="none" stroke-linecap="round"/>
+
+</svg>

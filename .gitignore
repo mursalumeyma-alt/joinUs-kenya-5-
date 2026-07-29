@@ -1,0 +1,20 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+dist-ssr/
+
+# env files (contain your Convex deployment URL/keys)
+.env
+.env.local
+.env.*.local
+
+# convex generates this from your schema/functions on every `convex dev` run
+convex/_generated/
+
+# editor / OS
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+*.log
