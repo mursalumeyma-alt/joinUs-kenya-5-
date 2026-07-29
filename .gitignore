@@ -11,7 +11,7 @@ dist-ssr/
 .env.*.local
 
 # convex generates this from your schema/functions on every `convex dev` run
-convex/_generated/
+
 
 # editor / OS
 .vscode/*
