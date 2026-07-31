@@ -3,7 +3,7 @@ import { api } from "../../convex/_generated/api";
 import { CATEGORIES, CATEGORY_ICON_PATHS, CITIES, STORIES } from "../data";
 import EventCard from "../components/EventCard";
 import { EventCardSkeletonGrid } from "../components/EventCardSkeleton";
-
+import { Link } from "react-router-dom";
 const CITY = "Nairobi"; // swap for state + a city dropdown when you're ready to support other towns
 
 const HERO_MAP_SVG = `
@@ -61,7 +61,9 @@ export default function Home() {
             <h1>Find your <em>watu</em>.<br />Turn shared interests<br />into real friendships.</h1>
             <p className="lead">From Karura Forest sunrise runs to Silicon Savannah demo nights — JoinUs Kenya connects you with people who are already doing the thing you want to try.</p>
             <div className="hero-ctas">
-              <a href="#" className="btn btn-primary">Join JoinUs — it's free</a>
+<Link to="/login" className="btn btn-primary">
+  Join JoinUs — it's free
+</Link>
               <a href="#events" className="btn btn-ghost">Browse events near you</a>
             </div>
             <div className="hero-stats">
