@@ -12,22 +12,19 @@ export default function AuthControls() {
 
   if (me) {
     return (
-      <div className="nav-actions">
-        <Link to="/my-events" className="btn btn-ghost">My Events</Link>
-        <span style={{ fontSize: 14, fontWeight: 600 }}>
-          {me.profile?.displayName ?? me.user?.email}
-        </span>
-        <button className="btn btn-ghost" onClick={() => void signOut()}>Log out</button>
-      </div>
-    );
+  <div className="nav-actions">
+    <Link to="/login?mode=signIn" className="btn btn-ghost">
+      Log in
+    </Link>
+
+    <Link to="/login?mode=signUp" className="btn btn-primary">
+      Sign up
+    </Link>
+  </div>
+);
   }
 
-  return (
-    <div className="nav-actions">
-      <Link to="/login" className="btn btn-ghost">Log in</Link>
-      <Link to="/login?mode=signUp" className="btn btn-primary">Sign up</Link>
-    </div>
-  );
+ 
 }
 
 // Shared by AuthPage — same submit handler either page needs.

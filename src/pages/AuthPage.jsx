@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect,useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useQuery } from "convex/react";
 import { api } from "../../convex/_generated/api";
@@ -6,7 +6,14 @@ import { useAuthForm } from "../components/AuthControls";
 
 export default function AuthPage() {
   const [params] = useSearchParams();
-  const [mode, setMode] = useState(params.get("mode") === "signUp" ? "signUp" : "signIn");
+
+  const mode = params.get("mode") === "signUp"
+    ? "signUp"
+    : "signIn";
+ 
+  console.log("AUTH MODE:", mode);
+console.log("CURRENT URL:", window.location.href);
+
   const { submit, error, pending } = useAuthForm();
   const me = useQuery(api.profiles.me);
   const navigate = useNavigate();
@@ -14,6 +21,8 @@ export default function AuthPage() {
   useEffect(() => {
     if (me) navigate("/my-events");
   }, [me, navigate]);
+
+
 
   return (
     <section className="section auth-section">
@@ -41,13 +50,21 @@ export default function AuthPage() {
           </form>
 
           <button
-            type="button"
-            className="btn btn-ghost"
-            style={{ width: "100%", marginTop: 14 }}
-            onClick={() => setMode(mode === "signUp" ? "signIn" : "signUp")}
-          >
-            {mode === "signUp" ? "Already have an account? Log in" : "New here? Create an account"}
-          </button>
+  type="button"
+  className="btn btn-ghost"
+  style={{ width: "100%", marginTop: 14 }}
+  onClick={() =>
+    navigate(
+      mode === "signUp"
+        ? "/login?mode=signIn"
+        : "/login?mode=signUp"
+    )
+  }
+>
+  {mode === "signUp"
+    ? "Already have an account? Log in"
+    : "New here? Create an account"}
+</button>
         </div>
       </div>
     </section>
