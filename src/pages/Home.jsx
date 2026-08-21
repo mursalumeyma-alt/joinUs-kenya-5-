@@ -1,10 +1,16 @@
-import { useQuery } from "convex/react";
-import { api } from "../../convex/_generated/api";
-import { CATEGORIES, CATEGORY_ICON_PATHS, CITIES, STORIES } from "../data";
+import { useEffect } from "react";
+import { useEventsStore } from "../store/useEventsStore";
+import {
+  CATEGORIES,
+  CATEGORY_ICON_PATHS,
+  CITIES,
+  STORIES,
+} from "../data";
 import EventCard from "../components/EventCard";
 import { EventCardSkeletonGrid } from "../components/EventCardSkeleton";
 import { Link } from "react-router-dom";
-const CITY = "Nairobi"; // swap for state + a city dropdown when you're ready to support other towns
+
+const CITY = "Nairobi";
 
 const HERO_MAP_SVG = `
 <svg viewBox="0 0 420 440" xmlns="http://www.w3.org/2000/svg">
@@ -36,23 +42,63 @@ const HERO_MAP_SVG = `
   <circle cx="235" cy="180" r="6" fill="#2B2138"/>
   <text x="245" y="176" class="pin-label">Thika</text>
 </svg>`;
-
 function EventsGrid() {
-  const events = useQuery(api.events.listByCity, { city: CITY });
-  if (events === undefined) return <EventCardSkeletonGrid />;
-  if (events.length === 0) return <p style={{ color: "var(--ink-soft)" }}>No events in {CITY} yet — be the first to start one.</p>;
-  return <div className="grid cols-4">{events.map((e) => <EventCard event={e} key={e._id} />)}</div>;
-}
+  const events = useEventsStore((state) => state.events);
+  const status = useEventsStore((state) => state.status);
 
-function OnlineGrid() {
-  const events = useQuery(api.events.listOnline);
-  if (events === undefined) return <EventCardSkeletonGrid />;
-  if (events.length === 0) return <p style={{ color: "var(--ink-soft)" }}>Nothing scheduled online right now.</p>;
-  return <div className="grid cols-4">{events.map((e) => <EventCard event={e} key={e._id} />)}</div>;
-}
+  if (status === "loading") {
+    return <EventCardSkeletonGrid />;
+  }
 
-export default function Home() {
+  if (status === "error") {
+    return <p style={{ color: "var(--ink-soft)" }}>Failed to load events.</p>;
+  }
+
+  if (events.length === 0) {
+    return (
+      <p style={{ color: "var(--ink-soft)" }}>
+        No events in {CITY} yet — be the first to start one.
+      </p>
+    );
+  }
+
   return (
+    <div className="grid cols-4">
+      {events.map((e) => (
+        <EventCard event={e} key={e._id} />
+      ))}
+    </div>
+  );
+}
+function OnlineGrid() {
+  const events = useEventsStore((state) => state.events);
+  const status = useEventsStore((state) => state.status);
+
+  if (status === "loading") {
+    return <EventCardSkeletonGrid />;
+  }
+
+  if (status === "error") {
+    return <p style={{ color: "var(--ink-soft)" }}>Failed to load online events.</p>;
+  }
+
+  if (events.length === 0) {
+    return <p style={{ color: "var(--ink-soft)" }}>Nothing scheduled online right now.</p>;
+  }
+
+  return <div className="grid cols-4">{events.map((e) => <EventCard event={e} key={e._id} />)}</div>;
+}
+
+export default function Home() { 
+  const loadEvents = useEventsStore((state) => state.loadEvents); 
+ 
+  useEffect(() => { 
+    loadEvents(CITY); 
+  }, [loadEvents]); 
+
+
+  return (
+    
     <>
       <section className="hero">
         <div className="wrap hero-grid">
@@ -198,4 +244,5 @@ export default function Home() {
       </section>
     </>
   );
+
 }

@@ -1,12 +1,20 @@
+import { useQuery } from "convex/react";
+import { api } from "../../convex/_generated/api";
 import { Link, useParams } from "react-router-dom";
-import { getStaticEventById } from "../data/staticEvents";
 import { CATEGORY_IMAGES } from "../data";
 import { formatEventDate } from "../components/EventCard";
 import EmptyState from "../components/EmptyState";
 
 export default function EventDetails() {
   const { id } = useParams();
-  const event = getStaticEventById(id);
+
+  const event = useQuery(api.events.getById, {
+    id,
+  });
+
+  if (event === undefined) {
+    return <p>Loading event...</p>;
+  }
 
   if (!event) {
     return (
@@ -14,8 +22,8 @@ export default function EventDetails() {
         <div className="wrap">
           <EmptyState
             icon="📄"
-            title="This event isn't wired up yet"
-            message="Events created through the Create Event form don't have a details page yet — that's next on the list. This page currently only knows about the 15 sample events."
+            title="Event not found"
+            message="This event could not be found."
             actionLabel="Back to search"
             actionHref="/search"
           />
@@ -23,6 +31,8 @@ export default function EventDetails() {
       </section>
     );
   }
+
+  // rest of your code...
 
   return (
     <section className="section event-details">
@@ -50,7 +60,14 @@ export default function EventDetails() {
 
           <aside className="event-sidebar">
             <div className="event-sidebar-card">
-              <a href="#" className="btn btn-primary" style={{ width: "100%", marginBottom: 12 }}>RSVP — I'm going</a>
+              <button
+  type="button"
+  className="btn btn-primary"
+  style={{ width: "100%", marginBottom: 12 }}
+  onClick={() => alert(`You joined "${event.title}"`)}
+>
+  RSVP — I'm going
+</button>
               <a href="#" className="btn btn-ghost" style={{ width: "100%" }}>Interested</a>
               <div className="event-sidebar-row">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12Z" /><circle cx="12" cy="9" r="2.5" /></svg>
@@ -77,4 +94,5 @@ export default function EventDetails() {
       </div>
     </section>
   );
+
 }

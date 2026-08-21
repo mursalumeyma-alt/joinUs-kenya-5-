@@ -25,15 +25,23 @@ export default defineSchema({
     organizerId: v.optional(v.id("users")), // absent for imported/seed groups, present once a real user creates it
     organizerName: v.string(),
   })
+  
     .index("by_city", ["city", "startsAt"])
     .index("by_online", ["isOnline", "startsAt"])
     .index("by_organizer", ["organizerId", "startsAt"]),
 
-  rsvps: defineTable({
+    rsvps: defineTable({
     eventId: v.id("events"),
     userId: v.id("users"),
     status: v.union(v.literal("going"), v.literal("interested")),
   })
     .index("by_event", ["eventId"])
+    .index("by_event_and_user", ["eventId", "userId"]),
+
+  eventHighlights: defineTable({
+    eventId: v.id("events"),
+    userId: v.id("users"),
+  
+  })
     .index("by_event_and_user", ["eventId", "userId"]),
 });

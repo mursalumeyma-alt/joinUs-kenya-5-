@@ -1,20 +1,35 @@
 import { Link } from "react-router-dom";
 import { CATEGORY_IMAGES } from "../data";
+import { useEventsStore } from "../store/useEventsStore";
+import { useConvexAuth } from "convex/react";
 
 export function formatEventDate(ms) {
   return (
     new Intl.DateTimeFormat("en-KE", {
-      weekday: "short", month: "short", day: "numeric",
-      hour: "numeric", minute: "2-digit", timeZone: "Africa/Nairobi",
+      weekday: "short",
+      month: "short",
+      day: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+      timeZone: "Africa/Nairobi",
     }).format(ms) + " EAT"
   );
 }
 
-// Accepts either a Convex doc (_id) or a static fixture (id) — see
-// src/data/staticEvents.js for why the field names match.
 export default function EventCard({ event }) {
+  const { isAuthenticated } = useConvexAuth();
+
+  console.log("EVENT ID:", event._id, event.id, event.title);
+
   const key = event._id ?? event.id;
+
+  // keep the rest of your existing EventCard code here
+
   const image = CATEGORY_IMAGES[event.category];
+
+  // rest of your component...
+const toggleEvent = useEventsStore((state) => state.toggleEvent);
+
   const content = (
     <>
       <div className={`card-media ${event.isOnline ? "online-media " : ""}${event.colorToken}`}>
@@ -36,9 +51,30 @@ export default function EventCard({ event }) {
   // Static fixtures have a detail page to link to; live Convex events
   // (created via the form) don't yet — see EventDetails.jsx for the note
   // shown when someone lands there anyway.
-  return (
-    <Link to={`/events/${key}`} className="card" key={key}>
-      {content}
-    </Link>
-  );
+ return (
+  <Link
+    to={`/events/${key}`}
+    className="card"
+    key={key}
+  >
+    {content}
+<button
+  type="button"
+  className="highlight-btn"
+  onClick={(e) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    if (!isAuthenticated) {
+      alert("Please sign in to highlight an event.");
+      return;
+    }
+
+    toggleEvent(key);
+  }}
+>
+  {event.highlighted ? "★ Highlighted" : "☆ Highlight"}
+</button>
+  </Link>
+);
 }

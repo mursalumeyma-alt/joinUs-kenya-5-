@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
-import { STATIC_EVENTS } from "../data/staticEvents";
+import { useEventsStore } from "../store/useEventsStore";
 import { CATEGORIES, CITIES } from "../data";
 import EventCard from "../components/EventCard";
 import { EventCardSkeletonGrid } from "../components/EventCardSkeleton";
@@ -14,35 +14,35 @@ export default function SearchResults() {
 
   // Simulated fetch delay so the skeleton state has somewhere to show up —
   // swap this for a real `useQuery(api.events.search, ...)` later.
-  const [loading, setLoading] = useState(true);
-  useEffect(() => {
-    setLoading(true);
-    const t = setTimeout(() => setLoading(false), 500);
-    return () => clearTimeout(t);
-  }, [q, category, city]);
+ const results = useEventsStore((state) => state.events);
+const status = useEventsStore((state) => state.status);
+const searchEvents = useEventsStore((state) => state.searchEvents);
 
-  const results = useMemo(() => {
-    return STATIC_EVENTS.filter((e) => {
-      const matchesQ = !q || e.title.toLowerCase().includes(q.toLowerCase()) || e.category.toLowerCase().includes(q.toLowerCase());
-      const matchesCategory = !category || e.category === category;
-      const matchesCity = !city || e.city === city;
-      return matchesQ && matchesCategory && matchesCity;
-    });
-  }, [q, category, city]);
+const loading = status === "loading";
 
-  function updateParam(key, value) {
-    const next = new URLSearchParams(params);
-    if (value) next.set(key, value); else next.delete(key);
-    setParams(next);
+
+function updateParam(key, value) {
+  const next = new URLSearchParams(params);
+
+  if (value) {
+    next.set(key, value);
+  } else {
+    next.delete(key);
   }
 
+  setParams(next);
+}
+useEffect(() => {
+  searchEvents({ q, category, city });
+}, [q, category, city, searchEvents]);
   return (
     <section className="section" style={{ paddingTop: 40 }}>
       <div className="wrap">
         <div className="section-head" style={{ flexDirection: "column", alignItems: "flex-start" }}>
           <p className="eyebrow" style={{ marginBottom: 8 }}>
-            {loading ? "Searching…" : `${results.length} event${results.length === 1 ? "" : "s"} found`}
-          </p>
+           {results === undefined
+  ? "Searching…"
+  : `${results.length} event${results.length === 1 ? "" : "s"} found`}</p>
           <h2>{q ? `Results for "${q}"` : "All events"}</h2>
         </div>
 
@@ -85,7 +85,9 @@ export default function SearchResults() {
               />
             ) : (
               <div className="grid cols-4">
-                {results.map((e) => <EventCard event={e} key={e.id} />)}
+               {results.map((e) => (
+  <EventCard event={e} key={e._id} />
+))}
               </div>
             )}
           </div>
