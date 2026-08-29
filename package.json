@@ -11,13 +11,14 @@
     "seed": "convex run seed:seedDemoData"
   },
   "dependencies": {
-    "@convex-dev/auth": "^0.0.94",
-    "convex": "^1.17.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-router-dom": "^6.26.0",
-    "zustand": "^5.0.15"
-  },
+  "@convex-dev/auth": "^0.0.94",
+  "convex": "^1.17.0",
+  "react": "^18.3.1",
+  "react-dom": "^18.3.1",
+  "react-router-dom": "^6.26.0",
+  "zustand": "^5.0.15",
+  "@auth/core": "0.41.1"
+},
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.0",
     "vite": "^5.4.0"

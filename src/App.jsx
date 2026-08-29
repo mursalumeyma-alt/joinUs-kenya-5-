@@ -18,6 +18,7 @@ import BlogPage from "./pages/BlogPage.jsx";
 import CareersPage from "./pages/CareersPage.jsx";
 import OrganizerResourcesPage from "./pages/OrganizerResourcesPage.jsx";
 import PricingPage from "./pages/PricingPage.jsx";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 
 
@@ -59,7 +60,14 @@ export default function App() {
           element={<PricingPage />}
         />
 
-        <Route path="/create" element={<CreateEvent />} />
+       <Route
+  path="/create"
+  element={
+    <ProtectedRoute>
+      <CreateEvent />
+    </ProtectedRoute>
+  }
+/>
         <Route path="/my-events" element={<MyEvents />} />
       </Routes>
 
